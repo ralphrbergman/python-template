@@ -63,6 +63,15 @@ Features:
      ```bash
      pip install -e . --group dev
      ```
+6. **Create configuration file(s):**
+   - **.env file:**
+     ```bash
+     cp config/.env.example config/.env
+     ```
+   - **app.toml file:**
+     ```bash
+     cp config/app.example.toml config/app.toml
+     ```
 
 ### Running
 > [!NOTE]
@@ -88,6 +97,8 @@ in your terminal, congratulations, the project is working!
    git pull
    ```
 2. **Update dependencies:** Follow step 5 in [Installation](#installation).
+3. **Re-create configuration file(s):** Follow step 6 in
+   [Installation](#installation).
 
 ### Development
 > [!NOTE]

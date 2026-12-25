@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "python-template"
 version = "2026.12.0"
 requires-python = ">= 3.13.5"
-dependencies = []
+dependencies = ["pydantic[email]~=2.14.4", "pydantic-settings~=2.16.4",]
 authors = [{name="Ralph Rainer Bergman", email="ralfs@esmuralfs.lv"}]
 maintainers = [{name="Ralph Rainer Bergman", email="ralfs@esmuralfs.lv"}]
 description = """\

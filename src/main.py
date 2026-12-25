@@ -5,10 +5,16 @@
 
 import sys
 
+from app.settings import settings
+
 
 def main() -> None:
     """Entry point method."""
-    print("Hello, World!")
+    print(
+        f"Hello, World! I am {settings.project.name} | "
+        f"Version {settings.project.version} | "
+        f"Python {settings.application.python_version}"
+    )
 
 
 if __name__ == "__main__":

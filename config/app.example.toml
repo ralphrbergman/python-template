@@ -1,0 +1,4 @@
+# Template configuration file.
+# Feel free to copy it and rename to app.toml
+
+[application]
