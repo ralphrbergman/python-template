@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-template"
+version = "2026.12.0"
+requires-python = ">= 3.13.5"
+dependencies = []
+authors = [{name="Ralph Rainer Bergman", email="ralfs@esmuralfs.lv"}]
+maintainers = [{name="Ralph Rainer Bergman", email="ralfs@esmuralfs.lv"}]
+description = """\
+A modern Python 3.13+ template project structure with all the necessary \
+bells and whistles that should come with any Python project.
+Such as Ruff for enforcing code to be up to standards (in this case PEP 8), \
+centralized application settings class powered by the pydantic-settings \
+library, logging for application monitoring, and Docker Compose to \
+containerize the project ensuring it runs on any system without changes \
+in the environment affecting code.
+"""
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
