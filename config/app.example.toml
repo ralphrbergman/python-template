@@ -2,3 +2,16 @@
 # Feel free to copy it and rename to app.toml
 
 [application]
+
+[application.logging]
+# Log file residing directory.
+directory = "/var/log/python-template"
+# Whether logging to disk is enabled.
+disk_logging_enabled = false
+# Root logger's log level int. Options:
+# 10 - Debug | 20 - Information | 30 - Warning | 40 - Error | 50 - Critical.
+level = 20
+# Maximum amount of log files to preserve.
+max_file_count = 3
+# Maximum amount of megabytes a single log file can accumulate over time.
+max_file_size = 1

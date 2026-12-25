@@ -4,8 +4,10 @@
 """Source of project settings class powered by pydantic-settings."""
 
 import platform
+from pathlib import Path
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, BeforeValidator, EmailStr, Field
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -15,6 +17,21 @@ from pydantic_settings import (
 )
 
 from app.paths import CONFIG_DIR
+
+
+def _megabytes_to_bytes(value: int) -> int:
+    """Convert and return bytes sum of megabytes sum int.
+
+    Args:
+      value: Megabytes sum int.
+
+    Returns:
+      Bytes sum equivalent of megabytes sum.
+    """
+    return value * 1024 * 1024
+
+
+Megabytes = Annotated[int, BeforeValidator(_megabytes_to_bytes)]
 
 
 class AuthorModel(BaseModel):
@@ -31,14 +48,48 @@ class AuthorModel(BaseModel):
     )
 
 
+class ApplicationLoggingModel(BaseModel):
+    """Application logging settings model.
+
+    Attributes:
+      directory: Log file residing directory.
+      disk_logging_enabled: Whether logging to disk is enabled.
+      level: Root logger's log level int.
+      max_file_count: Maximum amount of log files to preserve.
+      max_file_size: Maximum amount of megabytes a single log file can
+        accumulate over time.
+    """
+
+    directory: Path = Field(description="Log file residing directory.")
+    disk_logging_enabled: bool = Field(
+        description="Whether logging to disk is enabled."
+    )
+    level: Literal[10, 20, 30, 40, 50] = Field(
+        description="Root logger's log level int."
+    )
+    max_file_count: int = Field(
+        description="Maximum amount of log files to preserve.",
+        ge=1,
+    )
+    max_file_size: Megabytes = Field(
+        description="Maximum amount of megabytes a single log file "
+        "can accumulate over time.",
+        ge=1,
+    )
+
+
 class ApplicationModel(BaseModel):
     """Root application-related settings model.
 
     Attributes:
+      logging: Application logging settings model.
       python_version: Used Python version.
         This is retrieved from platform.python_version method.
     """
 
+    logging: ApplicationLoggingModel = Field(
+        description="Application logging settings model."
+    )
     python_version: str = Field(
         description="Used Python version.",
         default_factory=platform.python_version,

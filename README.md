@@ -73,6 +73,32 @@ Features:
      cp config/app.example.toml config/app.toml
      ```
 
+### Installation (Optional)
+1. **Setup application logging with logging to disk:**
+   1. **Turn** `disk_logging_enabled` **into** `true` **in** `app.toml` **config. file.**
+   2. **Create logging directory:**
+      - **Linux/macOS:**
+        ```bash
+        sudo mkdir -p /var/log/python-template
+        sudo chown $USER:$USER /var/log/python-template
+        chmod 750 -R /var/log/python-template
+        ```
+      - **Windows (Command Prompt):**
+        ```bat
+        mkdir "%LOCALAPPDATA%\python-template\Logs"
+        echo %LOCALAPPDATA%\python-template\Logs
+        ```
+      - **Windows (PowerShell):**
+        ```powershell
+        $LogDir = Join-Path $env:LOCALAPPDATA "python-template\Logs"
+        New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
+        Write-Output $LogDir
+        ```
+   3. **Point to directory in configuration file:**
+      Open `config/app.toml` config. file and under `[application.logging]`
+      `directory` parameter paste in **Create logging directory** step output
+      from your shell.
+
 ### Running
 > [!NOTE]
 > Must be within the Python virtual environment to follow

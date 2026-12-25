@@ -4,16 +4,22 @@
 """Project entry point module."""
 
 import sys
+from logging import getLogger
 
 from app.settings import settings
+from app.setup_logging import setup_logging
 
 
 def main() -> None:
     """Entry point method."""
-    print(
-        f"Hello, World! I am {settings.project.name} | "
-        f"Version {settings.project.version} | "
-        f"Python {settings.application.python_version}"
+    setup_logging()
+    logger = getLogger("app.main")
+
+    logger.info(
+        "Hello, World! I am %s | Version %s | Python %s",
+        settings.project.name,
+        settings.project.version,
+        settings.application.python_version,
     )
 
 
