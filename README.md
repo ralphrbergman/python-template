@@ -54,6 +54,15 @@ Features:
      ```powershell
      .venv\Scripts\Activate.ps1
      ```
+5. **Install dependencies:**
+   - **Production environment:**
+     ```bash
+     pip install .
+     ```
+   - **Development environment:**
+     ```bash
+     pip install -e . --group dev
+     ```
 
 ### Running
 > [!NOTE]
@@ -69,8 +78,31 @@ Features:
 After following [Running](#running) section, you should see `Hello, World!`
 in your terminal, congratulations, the project is working!
 
+### Updating
+> [!NOTE]
+> Must be within the Git repository directory and
+> activated virtual environment to follow these steps.
+
+1. **Pull down changes:**
+   ```bash
+   git pull
+   ```
+2. **Update dependencies:** Follow step 5 in [Installation](#installation).
+
 ### Development
-No info here.
+> [!NOTE]
+> Must be at project root directory and activated virtual environment
+> to follow these steps.
+
+1. **Run Ruff checks for linting and formatting issues:**
+   - **Linting:**
+     ```bash
+     ruff check
+     ```
+   - **Formatting:**
+     ```bash
+     ruff format --check
+     ```
 
 ### License
 Project is licensed under the MIT software license.

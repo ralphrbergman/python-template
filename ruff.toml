@@ -1,0 +1,35 @@
+line-length = 79
+
+[format]
+docstring-code-format = true
+line-ending = "lf"
+
+[lint]
+select = [
+    "ASYNC",        # Asynchronous programming best practices.
+    "S",            # Security best practices.
+    "B",            # Common bug pitfall rules.
+    "C4",           # Comprehension best practices.
+    "DTZ",          # Date & time timezone aware rules.
+    "LOG",          # Logging best practices.
+    "G",            # Logging message formatting best practices.
+    "PIE",          # Various iterable best practices.
+    "PT",           # pytest-specific rules.
+    "RET",          # Method return best practices.
+    "SIM",          # Simplicity over complexity.
+    "I",            # Unsorted import reorganizing.
+    "N",            # PEP 8 naming conventions.
+    "PERF",         # Performance degrading avoidance rules.
+    "E",            # pycodestyle errors.
+    "W",            # pycodestyle warnings.
+    "D",            # Docstring best practices.
+    "F",            # Catch real logic bugs and dead code.
+    "UP",           # Modernize Python syntax to match project Python version.
+    "RUF"           # Ruff-specific rules.
+]
+
+[lint.pycodestyle]
+max-doc-length = 72
+
+[lint.pydocstyle]
+convention = "google"

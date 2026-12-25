@@ -21,3 +21,6 @@ in the environment affecting code.
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
+
+[dependency-groups]
+dev = ["ruff~=0.17.8"]
