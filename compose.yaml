@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: prod
+    container_name: app-prod
+    env_file:
+      - path: ./config/.env
+        required: false
+    init: true
+    # TODO: Uncomment for HTTP services (e.g., FastAPI/Uvicorn).
+    # ports:
+    #   - "8000:8000"
+    # TODO: Uncomment for long-running services (e.g., FastAPI, Discord bot).
+    # restart: unless-stopped
+    volumes:
+      - ./config:/app/config:ro

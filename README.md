@@ -19,6 +19,16 @@ Features:
   Python on your operating system.
 - Python's **venv** virtual environment module, if it is also
   distributed separately.
+- **Docker, Docker Engine & Docker Compose (v2)**
+  Required to run and build container image.
+  [Docker Engine installation](https://docs.docker.com/engine/install/),
+  [Docker Compose installation](https://docs.docker.com/compose/).
+  On Linux/macOS, you can also run via [Docker Desktop](https://docs.docker.com/desktop/).
+
+  On Linux, if you prefer not to prefix Docker commands with `sudo` or `doas`, see the
+  [Linux-post installation](https://docs.docker.com/engine/install/linux-postinstall/).
+
+  Verify with `docker version && docker compose version`.
 
 ### Installation
 1. **Clone repository:**
@@ -72,6 +82,13 @@ Features:
      ```bash
      cp config/app.example.toml config/app.toml
      ```
+> [!TIP]
+> If you prefer not building the Docker container separately
+> from running the container, follow [Running](#running) second option.
+7. **Build Docker image:**
+   ```bash
+   docker compose build
+   ```
 
 ### Installation (Optional)
 1. **Setup application logging with logging to disk:**
@@ -104,7 +121,15 @@ Features:
 > Must be within the Python virtual environment to follow
 > direct Python execution step to have the necessary packages present.
 
-1. Run Python directly:
+1. **Run Docker container:**
+   ```bash
+   docker compose up -d
+   ```
+2. **Build & Run Docker container:**
+   ```bash
+   docker compose up -d --build
+   ```
+3. **Run Python directly:**
    ```bash
    python src/main.py
    ```
@@ -112,6 +137,11 @@ Features:
 ### Usage
 After following [Running](#running) section, you should see `Hello, World!`
 in your terminal, congratulations, the project is working!
+
+#### Docker Logs
+```bash
+docker logs -f app-prod
+```
 
 ### Updating
 > [!NOTE]
@@ -125,6 +155,7 @@ in your terminal, congratulations, the project is working!
 2. **Update dependencies:** Follow step 5 in [Installation](#installation).
 3. **Re-create configuration file(s):** Follow step 6 in
    [Installation](#installation).
+4. **Re-build Docker image:** Follow step 7 in [Installation](#installation)
 
 ### Development
 > [!NOTE]

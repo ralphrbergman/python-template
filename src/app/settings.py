@@ -123,6 +123,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         extra="ignore",
         env_prefix="APP_",
+        env_nested_delimiter="__",
         env_file=CONFIG_DIR / ".env",
         env_file_encoding="utf-8",
         pyproject_toml_table_header=(),
